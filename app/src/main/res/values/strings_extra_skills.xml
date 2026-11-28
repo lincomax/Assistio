@@ -31,4 +31,11 @@
     <string name="pref_vosk_delete_unused_title">Delete unused speech model</string>
     <string name="pref_vosk_delete_unused_summary">Frees %1$s used by the model you switched away from</string>
     <string name="pref_vosk_delete_unused_none">No unused speech model is downloaded</string>
+    <string name="skill_name_alarm">Alarms</string>
+    <string name="skill_sentence_example_alarm">Set an alarm for 6:30 am</string>
+    <string name="skill_alarm_ask_time">What time should the alarm go off?</string>
+    <string name="skill_alarm_set">Alarm set for %1$s</string>
+    <string name="skill_alarm_set_named">Alarm %2$s set for %1$s</string>
+    <string name="skill_alarm_not_installed">The Clock app is not installed</string>
+    <string name="skill_alarm_failed">I could not set the alarm</string>
 </resources>

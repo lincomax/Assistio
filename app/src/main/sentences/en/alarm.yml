@@ -1,0 +1,6 @@
+set:
+  - (set|create|add|make) a|an? new? alarm (for|at|in)? .time. ((called|named|labeled|labelled|saying) .name.)?
+  - (set|create|add|make) a|an? new? alarm (called|named|labeled|labelled) .name. (for|at|in) .time.
+  - (set|create|add|make) a|an? new? alarm
+  - wake me up? (at|in)? .time.
+  - alarm (for|at|in) .time.

@@ -29,6 +29,7 @@ import org.stypox.dicio.skills.search.SearchInfo
 import org.stypox.dicio.skills.telephone.TelephoneInfo
 import org.stypox.dicio.skills.sms.SmsInfo
 import org.stypox.dicio.skills.reminder.ReminderInfo
+import org.stypox.dicio.skills.alarm.AlarmInfo
 import org.stypox.dicio.skills.timer.TimerInfo
 import org.stypox.dicio.skills.translation.TranslationInfo
 import org.stypox.dicio.skills.weather.WeatherInfo
@@ -54,6 +55,7 @@ class SkillHandler @Inject constructor(
         TelephoneInfo,
         SmsInfo,
         ReminderInfo,
+        AlarmInfo,
         TimerInfo,
         CurrentTimeInfo,
         MediaInfo,
