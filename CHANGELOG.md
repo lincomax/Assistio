@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.11.5
+
+- Alarms in Clock by BlackyHawky: "set an alarm for 6:30 am", "wake me up at 7" or "set an alarm for 6 called gym". Sets the alarm without opening Clock, and asks for a time if you don't give one
+- Alarm requests no longer end up as tasks in Tasks.org
+
 ## 2026.11.4
 
 - Punctuation added by speech engines at the end of what you say is ignored, so places, contacts and app names no longer get a trailing period
