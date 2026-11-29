@@ -33,8 +33,8 @@ android {
         applicationId = "ass.is.tio"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 2026110006
-        versionName = "2026.11.6"
+        versionCode = 2026110007
+        versionName = "2026.11.7"
         testInstrumentationRunner = "org.stypox.dicio.CustomTestRunner"
 
         vectorDrawables.useSupportLibrary = true

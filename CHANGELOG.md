@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.11.7
+
+- Spotify: "play Radiohead on Spotify", "play the album OK Computer", "play the song Karma Police", "play my Chill playlist" or "play some jazz". Asks Spotify to play the artist, album, song, playlist or genre
+
 ## 2026.11.6
 
 - "Delete unused speech model" now follows the large model switch, so it shows the size of the model you're not using and can never delete the one you picked
