@@ -522,9 +522,25 @@ class VoskInputDevice(
             }
         }
 
-        /** The files of downloaded models that are not the one currently in use. */
-        fun unusedModelFiles(filesDir: File): List<File> {
-            val activeKey = try {
+        /** The key of the model chosen by the settings for [locale], or null if none exists. */
+        fun modelKeyInUse(locale: Locale, largeModel: Boolean): String? {
+            val smallModelUrl = LocaleUtils.resolveValueForSupportedLocale(locale, MODEL_URLS)
+            val modelUrl = if (largeModel) {
+                LocaleUtils.resolveValueForSupportedLocale(locale, LARGE_MODEL_URLS)
+                    ?: smallModelUrl
+            } else {
+                smallModelUrl
+            }
+            return modelUrl?.let { modelKeyFor(it) }
+        }
+
+        /**
+         * The files of downloaded models other than the one in use. [inUseKey] should be the model
+         * chosen by the settings (see [modelKeyInUse]); if it is null, the model that was last
+         * loaded is considered the one in use.
+         */
+        fun unusedModelFiles(filesDir: File, inUseKey: String? = null): List<File> {
+            val activeKey = inUseKey ?: try {
                 File(filesDir, ACTIVE_MODEL_FILE).readText()
             } catch (_: IOException) {
                 return listOf()
@@ -535,8 +551,8 @@ class VoskInputDevice(
                 ?: listOf()
         }
 
-        fun deleteUnusedModels(filesDir: File) {
-            unusedModelFiles(filesDir).forEach { it.deleteRecursively() }
+        fun deleteUnusedModels(filesDir: File, inUseKey: String?) {
+            unusedModelFiles(filesDir, inUseKey).forEach { it.deleteRecursively() }
         }
 
         private const val SAMPLE_RATE = 44100.0f

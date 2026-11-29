@@ -1,7 +1,6 @@
 package org.stypox.dicio.settings
 
 import android.app.Application
-import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import android.text.format.Formatter
@@ -207,13 +206,13 @@ private fun MainSettingsScreen(
         item {
             val unusedBytes by viewModel.unusedVoskModelsBytes.collectAsState()
             LaunchedEffect(settings.voskLargeModel) {
-                // give the speech engine a moment to switch to the newly chosen model
-                delay(1000)
-                viewModel.refreshUnusedVoskModels()
+                viewModel.refreshUnusedVoskModels(settings.voskLargeModel)
             }
             SettingsItem(
                 modifier = if (unusedBytes > 0) {
-                    Modifier.clickable { viewModel.deleteUnusedVoskModels() }
+                    Modifier.clickable {
+                        viewModel.deleteUnusedVoskModels(settings.voskLargeModel)
+                    }
                 } else {
                     Modifier
                 },

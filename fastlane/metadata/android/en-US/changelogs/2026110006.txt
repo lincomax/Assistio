@@ -1,0 +1,3 @@
+Fixed:
+• "Delete unused speech model" now follows the large model switch, so it shows the size of the model you're not using and can never delete the one you picked
+• Speech model sizes in settings are now labeled as download sizes

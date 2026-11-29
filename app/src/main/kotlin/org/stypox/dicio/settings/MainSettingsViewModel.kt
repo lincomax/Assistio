@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import org.stypox.dicio.di.LocaleManager
 import org.stypox.dicio.di.WakeDeviceWrapper
 import org.stypox.dicio.io.input.vosk.VoskInputDevice
 import org.stypox.dicio.io.wake.oww.OpenWakeWordDevice
@@ -27,7 +28,9 @@ import javax.inject.Inject
 class MainSettingsViewModel @Inject constructor(
     application: Application,
     private val wakeDeviceWrapper: WakeDeviceWrapper?,
-    private val dataStore: DataStore<UserSettings>
+    private val dataStore: DataStore<UserSettings>,
+    // null only in previews
+    private val localeManager: LocaleManager? = null,
 ) : AndroidViewModel(application) {
     // run blocking because the settings screen cannot start if settings have not been loaded yet
     val settingsState = dataStore.data
@@ -84,20 +87,30 @@ class MainSettingsViewModel @Inject constructor(
     private val _unusedVoskModelsBytes = MutableStateFlow(0L)
     val unusedVoskModelsBytes: StateFlow<Long> = _unusedVoskModelsBytes
 
-    fun refreshUnusedVoskModels() {
+    // the model chosen by the settings, so that it is never considered unused, even if the
+    // speech engine has not switched to it yet (e.g. because another input method is in use)
+    private fun voskModelKeyInUse(largeModel: Boolean): String? =
+        localeManager?.locale?.value?.let { VoskInputDevice.modelKeyInUse(it, largeModel) }
+
+    fun refreshUnusedVoskModels(largeModel: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
             _unusedVoskModelsBytes.value = try {
-                VoskInputDevice.unusedModelFiles(getApplication<Application>().filesDir)
-                    .sumOf { file -> file.walkBottomUp().filter { it.isFile }.sumOf { it.length() } }
+                VoskInputDevice.unusedModelFiles(
+                    getApplication<Application>().filesDir,
+                    voskModelKeyInUse(largeModel),
+                ).sumOf { file -> file.walkBottomUp().filter { it.isFile }.sumOf { it.length() } }
             } catch (_: Exception) {
                 0L
             }
         }
     }
 
-    fun deleteUnusedVoskModels() {
+    fun deleteUnusedVoskModels(largeModel: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
-            VoskInputDevice.deleteUnusedModels(getApplication<Application>().filesDir)
+            VoskInputDevice.deleteUnusedModels(
+                getApplication<Application>().filesDir,
+                voskModelKeyInUse(largeModel),
+            )
             _unusedVoskModelsBytes.value = 0L
         }
     }

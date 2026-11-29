@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.11.6
+
+- "Delete unused speech model" now follows the large model switch, so it shows the size of the model you're not using and can never delete the one you picked
+- Speech model sizes in settings are now labeled as download sizes
+
 ## 2026.11.5
 
 - Alarms in Clock by BlackyHawky: "set an alarm for 6:30 am", "wake me up at 7" or "set an alarm for 6 called gym". Sets the alarm without opening Clock, and asks for a time if you don't give one
