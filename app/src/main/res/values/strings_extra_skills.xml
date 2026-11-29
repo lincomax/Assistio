@@ -38,4 +38,9 @@
     <string name="skill_alarm_set_named">Alarm %2$s set for %1$s</string>
     <string name="skill_alarm_not_installed">The Clock app is not installed</string>
     <string name="skill_alarm_failed">I could not set the alarm</string>
+    <string name="skill_name_spotify">Spotify</string>
+    <string name="skill_sentence_example_spotify">Play Radiohead on Spotify</string>
+    <string name="skill_spotify_playing">Asking Spotify to play %1$s</string>
+    <string name="skill_spotify_not_installed">Spotify is not installed</string>
+    <string name="skill_spotify_failed">I could not open Spotify</string>
 </resources>

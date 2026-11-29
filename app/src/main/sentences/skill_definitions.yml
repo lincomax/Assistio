@@ -143,6 +143,34 @@ skills:
           - id: name
             type: string
 
+  - id: spotify
+    specificity: high
+    sentences:
+      - id: general
+        captures:
+          - id: query
+            type: string
+      - id: artist
+        captures:
+          - id: query
+            type: string
+      - id: album
+        captures:
+          - id: query
+            type: string
+      - id: song
+        captures:
+          - id: query
+            type: string
+      - id: playlist
+        captures:
+          - id: query
+            type: string
+      - id: genre
+        captures:
+          - id: query
+            type: string
+
   - id: util_yes_no
     specificity: high
     sentences:

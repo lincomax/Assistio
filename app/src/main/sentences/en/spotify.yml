@@ -1,0 +1,20 @@
+general:
+  - play|(put on) .query. (on|from|in|using|with) spotify
+  - spotify play .query.
+
+artist:
+  - play|(put on) (music|songs) by .query. ((on|from|in) spotify)?
+  - play|(put on) the? artist|band .query. ((on|from|in) spotify)?
+
+album:
+  - play|(put on) the album .query. ((on|from|in) spotify)?
+
+song:
+  - play|(put on) the song|track .query. ((on|from|in) spotify)?
+
+playlist:
+  - play|(put on) my|the? playlist .query. ((on|from|in) spotify)?
+  - play|(put on) my|the? .query. playlist ((on|from|in) spotify)?
+
+genre:
+  - play|(put on) some .query. music? ((on|from|in) spotify)?

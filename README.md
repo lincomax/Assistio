@@ -18,6 +18,7 @@ Currently, Assistio can respond to:
 - **text messages**: send a text to a contact after reading it back for a spoken yes - _Text Mom saying I am on my way_
 - **reminders**: add reminders and tasks to **Tasks.org** - _Remind me to call Mom at noon_
 - **alarms**: set alarms in **[Clock by BlackyHawky](https://github.com/BlackyHawky/Clock)** - _Set an alarm for 6:30 am_
+- **spotify**: play an artist, album, song, playlist or genre on **Spotify** - _Play Radiohead on Spotify_
 - **timer**: set, query and cancel timers - _Set a timer for five minutes_
 - **current time**: query current time - _What time is it?_
 - **navigation**: opens the navigation app at the requested position - _Take me to New York, fifteenth avenue_

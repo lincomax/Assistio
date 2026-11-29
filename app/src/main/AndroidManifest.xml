@@ -32,6 +32,7 @@
     <queries>
         <provider android:authorities="org.tasks.api" />
         <package android:name="com.best.deskclock" />
+        <package android:name="com.spotify.music" />
     </queries>
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
